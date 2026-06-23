@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>見積書作成アプリ（交通費・アールジュー版）</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- 左パネル：入力フォーム -->
+  <aside class="panel">
+    <div class="panel-header">
+      <span class="panel-title">見積書作成（交通費・アールジュー版）</span>
+    </div>
+
+    <div class="panel-body">
+      <section class="section">
+        <h2>発行者情報</h2>
+        <div class="info-box">
+          〒107-0062<br>
+          東京都港区南青山3-15-4<br>
+          カーサ青山202<br>
+          TEL；03-5856-7325（代表）<br>
+          株式会社アールジュー<br>
+          登録番号；T5010401076807
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>宛先・案件</h2>
+        <div class="field-group">
+          <label for="to">宛先（御中）</label>
+          <input id="to" type="text" placeholder="ビジネス選択理論能力検定協会" />
+        </div>
+        <div class="field-group">
+          <label for="project">案件名</label>
+          <input id="project" type="text" placeholder="ビジネス選択理論能力検定" />
+        </div>
+        <div class="field-group">
+          <label for="taxrate">消費税率 (%)</label>
+          <input id="taxrate" type="number" value="10" min="0" max="100" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>交通費 明細</h2>
+        <div id="rows-container"></div>
+        <button class="add-btn" onclick="addRow()">＋ 行を追加</button>
+      </section>
+
+      <button class="clear-btn" onclick="clearAll()">
+        クリア（宛先・案件・明細をリセット）
+      </button>
+
+      <button class="dl-btn" id="dl-btn" onclick="downloadPDF()">
+        ↓ PDFをダウンロード
+      </button>
+    </div>
+  </aside>
+
+  <!-- 右：プレビュー -->
+  <main class="preview">
+    <div class="quote-paper" id="quote-paper">
+      <div class="quote-title">見積書（交通費）</div>
+      <div class="quote-title-line"></div>
+
+      <div class="quote-header">
+        <div class="quote-left">
+          <div><span class="quote-to" id="p-to"></span></div>
+          <div class="quote-case-label" style="margin-top:14px;">案件名</div>
+          <div class="quote-case-val" id="p-project"></div>
+          <div class="quote-msg">下記の通りご請求申し上げます</div>
+        </div>
+        <div class="quote-right">
+          <div class="quote-date" id="p-date"></div>
+          <div class="quote-sender" style="text-align:left;">
+            〒107-0062<br>
+            東京都港区南青山3-15-4 カーサ青山202<br>
+            TEL；03-5856-7325（代表）<br>
+            株式会社アールジュー<br>
+            登録番号；T5010401076807
+          </div>
+        </div>
+      </div>
+
+      <div class="total-box">
+        合計金額&nbsp;&nbsp;<span class="total-val" id="p-total">¥0</span>
+      </div>
+
+      <table class="qt qt-transport-rj">
+        <thead>
+          <tr>
+            <th style="width:9%">月日</th>
+            <th style="width:18%">出発地</th>
+            <th style="width:5%"></th>
+            <th style="width:18%">到着地</th>
+            <th style="width:8%">人数</th>
+            <th style="width:12%">単価</th>
+            <th style="width:12%">合計</th>
+            <th style="width:18%">備考</th>
+          </tr>
+        </thead>
+        <tbody id="p-rows"></tbody>
+        <tfoot id="p-foot"></tfoot>
+      </table>
+    </div>
+  </main>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
